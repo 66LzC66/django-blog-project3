@@ -6,6 +6,7 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import F, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .forms import PostForm, apply_new_tags
 from .models import BlogPost, Comment, Like, Tag
@@ -25,7 +26,7 @@ def home(request):
         "page_obj": page_obj,
         "q": q,                                    # 结果页保留关键词
         "total_count": BlogPost.objects.count(),   # 首页统计：全站文章总数
-        "result_count": posts.count(),             # 当前搜索结果数
+        "result_count": paginator.count,           # 当前搜索结果数（复用分页器计数，避免重复查询）
         "tags": Tag.objects.all().order_by("name"),
     }
     return render(request, "blogs/home.html", context)
@@ -72,6 +73,7 @@ def detail(request, pk):
 
 
 @login_required
+@require_POST
 def add_comment(request, pk):
     """发表评论：仅登录用户可发，POST 后重定向回详情页。"""
     post = get_object_or_404(BlogPost, pk=pk)
@@ -86,6 +88,7 @@ def add_comment(request, pk):
 
 
 @login_required
+@require_POST
 def delete_comment(request, pk):
     """删除评论：只有评论作者本人可以删（服务端校验，不靠前端隐藏按钮）。"""
     comment = get_object_or_404(Comment, pk=pk)
@@ -99,6 +102,7 @@ def delete_comment(request, pk):
 
 
 @login_required
+@require_POST
 def toggle_like(request, pk):
     """点赞 / 取消点赞：同一用户对同一篇文章只保留一条点赞记录。"""
     post = get_object_or_404(BlogPost, pk=pk)

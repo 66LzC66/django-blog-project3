@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>coverage</title>
+<style>
+body { margin:0; background:#0d1117; font-family:Consolas,"Courier New",monospace; }
+.win { padding:18px 22px 22px; }
+.bar { height:26px; margin:-18px -22px 14px; background:#161b22; border-bottom:1px solid #30363d;
+       display:flex; align-items:center; padding:0 12px; color:#8b949e; font-size:12px; }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; }
+pre { margin:0; color:#c9d1d9; font-size:13px; line-height:1.55; white-space:pre; }
+.prompt { color:#7ee787; }
+</style></head>
+<body><div class="win">
+<div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>&nbsp;&nbsp;venv — coverage report</div>
+<pre>
+$ python -m coverage run --source=blogs manage.py test
+<span class="prompt">Found 47 test(s).</span>
+<span class="prompt">Ran 47 tests in 16.2s</span>
+<span class="prompt">OK</span>
+
+$ python -m coverage report -m
+Name                                                                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------------------------------------
+blogs\__init__.py                                                                 0      0   100%
+blogs\admin.py                                                                   17      0   100%
+blogs\apps.py                                                                     4      0   100%
+blogs\feeds.py                                                                   20      0   100%
+blogs\forms.py                                                                   26      0   100%
+blogs\migrations\0001_initial.py                                                  7      0   100%
+blogs\migrations\0002_tag_alter_blogpost_options_blogpost_image_and_more.py       6      0   100%
+blogs\migrations\__init__.py                                                      0      0   100%
+blogs\models.py                                                                  35      4    89%   11, 35, 50, 65
+blogs\templatetags\__init__.py                                                    0      0   100%
+blogs\templatetags\blog_extras.py                                                10      0   100%
+blogs\tests.py                                                                  310      0   100%
+blogs\urls.py                                                                     5      0   100%
+blogs\views.py                                                                  106      3    97%   86, 160-161
+-----------------------------------------------------------------------------------------------------------
+TOTAL                                                                           546      7    99%
+</pre></div></body></html>

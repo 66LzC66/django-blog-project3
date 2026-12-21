@@ -3,7 +3,8 @@
 一个用 Django 搭建的个人博客（站点名：**lzc 的个人博客**，页面带渐变背景与卡片式装饰）：
 - 首页有个人介绍，任何人都能阅读全部文章；
 - 作者可以发布新文章、修改自己的文章，**每篇文章只能由它的作者修改**；
-- 在「项目三」基础功能之上，还实现了标签、分页、搜索、归档、RSS、Markdown 排版、图片上传、评论、点赞、注册、阅读量统计等加分功能（详见下文「加分功能」）。
+- 在「项目三」基础功能之上，还实现了标签、分页、搜索、归档、RSS、Markdown 排版、图片上传、评论、点赞、注册、阅读量统计等加分功能（详见下文「加分功能」）；
+- 演示数据可通过 `python manage.py loaddata demo` 一键导入（`fixtures/demo.json`）。
 
 ## 环境要求
 
@@ -12,6 +13,8 @@
 - Markdown（渲染文章正文，本项目使用 3.11.4）
 - Pillow（处理上传的文章配图，本项目使用 13.0.0）
 - WhiteNoise（生产环境提供静态文件，`whitenoise>=6.6`，本项目使用 6.12.0）
+- nh3（Markdown 渲染后的 HTML 消毒，过滤 `<script>` 等危险内容，`nh3>=0.2`，本项目使用 0.3.8）
+- coverage（可选，仅用于本地统计测试覆盖率，本项目使用 7.18.0，不写入 requirements.txt）
 - 数据库：SQLite（Django 自带，无需额外安装）
 
 ## 安装与运行
@@ -46,7 +49,14 @@ python manage.py runserver
 | `lzc` | `lzc2026pw` | 超级用户（博主本人，拥有管理后台权限，示例文章作者） |
 | `kai` | `kai2026pw` | 普通用户（用于演示权限拒绝 / 评论 / 点赞） |
 
-**从头重建演示数据**（不使用自带 db.sqlite3 时）：
+**从头重建演示数据**（不使用自带 db.sqlite3 时），推荐用 fixture 一键导入：
+
+```powershell
+python manage.py migrate
+python manage.py loaddata demo     # 从 fixtures/demo.json 导入 3 个用户 + 13 篇文章 + 标签/评论/点赞
+```
+
+`fixtures/demo.json` 已在全新空库上验证可成功导入 36 个对象（含三个账号与 lzc 的演示密码）。也可以手动重建：
 
 ```powershell
 python manage.py migrate
@@ -127,7 +137,16 @@ python manage.py createsuperuser     # 按提示输入管理员账号密码
 python manage.py test
 ```
 
-`blogs/tests.py` 共 **43 个测试**：原有 14 个（公开阅读、登录要求、新增/编辑表单、所有权判断、排序与 404）+ 新增 29 个（标签与自定义标签、分页、关于我、摘要、置顶、统计、空状态、日期格式、注册自动登录、评论、点赞唯一性、搜索、Markdown、图片上传与首页缩略图、阅读量、归档、RSS）。
+`blogs/tests.py` 共 **47 个测试**：原有 14 个（公开阅读、登录要求、新增/编辑表单、所有权判断、排序与 404）+ 新增 29 个（标签与自定义标签、分页、关于我、摘要、置顶、统计、空状态、日期格式、注册自动登录、评论、点赞唯一性、搜索、Markdown、图片上传与首页缩略图、阅读量、归档、RSS）+ 本次补充 4 个（新增评论 / 删除评论 / 点赞三个视图仅接受 POST，GET 返回 405；Markdown 消毒过滤 `<script>`）。
+
+覆盖率统计（可选，需要先 `pip install coverage`）：
+
+```powershell
+python -m coverage run --source=blogs manage.py test
+python -m coverage report -m
+```
+
+本项目实测 **47 个测试全部通过**，`blogs/` 应用语句覆盖率 **TOTAL 99%**（546 条语句，7 条未覆盖），明细截图见 `证据截图/补充测试与覆盖率.png`。
 
 ## 部署到 PythonAnywhere（加分功能 18）
 
@@ -191,7 +210,9 @@ $env:DJANGO_SERVE_MEDIA = "1"    # 没有 Nginx 时让 Django 提供 /media/（�
 ```
 manage.py              # Django 命令入口
 db.sqlite3             # SQLite 数据库（文章、用户、标签、评论、点赞）
-requirements.txt       # 依赖：Django、markdown、Pillow、whitenoise
+requirements.txt       # 依赖：Django、markdown、Pillow、whitenoise、nh3
+fixtures/
+  demo.json            # 演示数据 fixture（3 个用户 + 13 篇文章 + 标签/评论/点赞，loaddata demo 导入）
 Blog/                  # 项目包
   settings/            # 配置拆分：base.py / dev.py / prod.py
   urls.py              # 全站路由
@@ -203,14 +224,15 @@ blogs/                 # 博客应用
   feeds.py             # RSS 订阅 Feed
   admin.py             # 管理后台注册
   urls.py              # 应用路由
-  tests.py             # 43 个自动化测试
+  tests.py             # 47 个自动化测试
   templatetags/
-    blog_extras.py     # {{ 正文|markdown }} 模板过滤器
-  templates/           # 模板（blogs/…、registration/login.html、register.html、403.html）
+    blog_extras.py     # {{ 正文|markdown }} 模板过滤器（渲染 + nh3 消毒）
+  templates/           # 模板（blogs/…、registration/login.html、register.html、403.html、404.html、500.html）
   migrations/          # 0001_initial、0002_…（标签 / 配图 / 置顶 / 阅读量）
 media/posts/images/    # 演示配图 welcome.png
 证据截图/              # 原 7 张验收截图
 证据截图/加分功能/     # 加分功能 16 组 HTML + 截图
+证据截图/补充测试与覆盖率.png  # 测试与覆盖率输出截图
 报告素材-加分功能.md   # 加分功能报告素材（页面/数据/权限/流程/截图）
 ```
 

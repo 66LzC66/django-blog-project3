@@ -93,7 +93,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'zh-hans'
 
 TIME_ZONE = 'Asia/Shanghai'
 
@@ -109,6 +109,9 @@ STATIC_URL = 'static/'
 
 # collectstatic 收集目录（生产环境由 WhiteNoise 提供）
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# 演示数据 fixture 目录（python manage.py loaddata demo 可从此处加载）
+FIXTURE_DIRS = [BASE_DIR / 'fixtures']
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

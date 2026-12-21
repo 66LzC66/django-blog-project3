@@ -102,7 +102,7 @@ class BlogPostViewsTests(TestCase):
         response = self.client.post(reverse("blogs:new_post"), {"title": "", "text": "x"})
         self.assertEqual(response.status_code, 200)          # 重显表单，不保存
         self.assertEqual(BlogPost.objects.count(), before)
-        self.assertEqual(response.context["form"].errors["title"], ["This field is required."])
+        self.assertEqual(response.context["form"].errors["title"], ["这个字段是必填项。"])
 
     # ---- 6.2 编辑表单 ----
     def test_edit_form_loads_original_values(self):
@@ -426,3 +426,30 @@ class BonusFeaturesTests(TestCase):
         response = self.client.get(reverse("blogs:home"))
         self.assertContains(response, "post-thumb")
         self.assertContains(response, "/media/posts/images/welcome.png")
+
+    # ---- 补充：状态变更视图仅接受 POST ----
+    def test_add_comment_get_not_allowed(self):
+        self.client.login(username="kai", password="kai2026pw")
+        response = self.client.get(reverse("blogs:add_comment", args=[self.post1.pk]))
+        self.assertEqual(response.status_code, 405)
+
+    def test_delete_comment_get_not_allowed(self):
+        comment = Comment.objects.create(post=self.post1, owner=self.kai, text="评论")
+        self.client.login(username="kai", password="kai2026pw")
+        response = self.client.get(reverse("blogs:delete_comment", args=[comment.pk]))
+        self.assertEqual(response.status_code, 405)
+        self.assertTrue(Comment.objects.filter(pk=comment.pk).exists())
+
+    def test_toggle_like_get_not_allowed(self):
+        self.client.login(username="kai", password="kai2026pw")
+        response = self.client.get(reverse("blogs:toggle_like", args=[self.post1.pk]))
+        self.assertEqual(response.status_code, 405)
+        self.assertEqual(Like.objects.count(), 0)
+
+    # ---- 补充：Markdown 消毒 ----
+    def test_markdown_strips_script_tags(self):
+        self.post1.text = "正文<script>alert('xss')</script>**安全**"
+        self.post1.save()
+        response = self.client.get(reverse("blogs:detail", args=[self.post1.pk]))
+        self.assertNotContains(response, "<script>")
+        self.assertContains(response, "<strong>安全</strong>", html=False)

@@ -6,3 +6,10 @@ __pycache__/
 工作指导-项目三-个人博客.md
 staticfiles/
 .env
+.coverage
+coverage.xml
+htmlcov/
+提示词-个人博客.md
+提示词-加分功能.md
+提示词-优化.md
+背景图/
