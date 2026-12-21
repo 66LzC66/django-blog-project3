@@ -2,10 +2,10 @@
 
 {% block content %}
     <div class="intro">
-        <p>你好，我是 Mina。这个博客记录我的校园漫步：走过的路线、当天的天气，还有路上遇到的小事。</p>
+        <p>👋 你好，我是 <b>lzc</b>。这里是我的个人博客，记录我的学习、生活和各种想法：技术笔记、读书心得，还有日常随笔。</p>
     </div>
 
-    <h1>全部文章</h1>
+    <h1>📝 全部文章</h1>
     {% for post in posts %}
         <article>
             <h2><a href="{% url 'blogs:detail' pk=post.pk %}">{{ post.title }}</a></h2>

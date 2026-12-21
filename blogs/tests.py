@@ -15,12 +15,12 @@ class BlogPostViewsTests(TestCase):
     """覆盖：公开可读、登录要求、新增/编辑表单、所有权判断、排序、404。"""
 
     def setUp(self):
-        self.mina = User.objects.create_user(username="mina", password="mina2026pw")
+        self.lzc = User.objects.create_user(username="lzc", password="lzc2026pw")
         self.kai = User.objects.create_user(username="kai", password="kai2026pw")
         self.post1 = BlogPost.objects.create(
-            title="黄昏的校园漫步",
-            text="傍晚六点，下课铃响过之后。",
-            owner=self.mina,
+            title="我的第一篇博客",
+            text="欢迎来到我的个人博客，这是我写下的第一篇文章。",
+            owner=self.lzc,
         )
         self.post2 = BlogPost.objects.create(
             title="图书馆的下午",
@@ -68,7 +68,7 @@ class BlogPostViewsTests(TestCase):
 
     # ---- 6.2 新增表单 ----
     def test_new_post_form_initially_empty(self):
-        self.client.login(username="mina", password="mina2026pw")
+        self.client.login(username="lzc", password="lzc2026pw")
         response = self.client.get(reverse("blogs:new_post"))
         self.assertEqual(response.status_code, 200)
         form = response.context["form"]
@@ -76,7 +76,7 @@ class BlogPostViewsTests(TestCase):
         self.assertIsNone(form.instance.pk)
 
     def test_new_post_creates_record_with_owner(self):
-        self.client.login(username="mina", password="mina2026pw")
+        self.client.login(username="lzc", password="lzc2026pw")
         before = BlogPost.objects.count()
         response = self.client.post(
             reverse("blogs:new_post"),
@@ -85,11 +85,11 @@ class BlogPostViewsTests(TestCase):
         self.assertEqual(response.status_code, 302)          # 保存成功 → 302
         self.assertEqual(BlogPost.objects.count(), before + 1)
         post = BlogPost.objects.get(title="新的一篇")
-        self.assertEqual(post.owner, self.mina)              # owner = 当前登录用户
+        self.assertEqual(post.owner, self.lzc)              # owner = 当前登录用户
         self.assertEqual(response.url, reverse("blogs:detail", args=[post.pk]))
 
     def test_new_post_blank_title_rejected_no_save(self):
-        self.client.login(username="mina", password="mina2026pw")
+        self.client.login(username="lzc", password="lzc2026pw")
         before = BlogPost.objects.count()
         response = self.client.post(reverse("blogs:new_post"), {"title": "", "text": "x"})
         self.assertEqual(response.status_code, 200)          # 重显表单，不保存
@@ -98,7 +98,7 @@ class BlogPostViewsTests(TestCase):
 
     # ---- 6.2 编辑表单 ----
     def test_edit_form_loads_original_values(self):
-        self.client.login(username="mina", password="mina2026pw")
+        self.client.login(username="lzc", password="lzc2026pw")
         response = self.client.get(reverse("blogs:edit_post", args=[self.post1.pk]))
         self.assertEqual(response.status_code, 200)
         form = response.context["form"]
@@ -106,16 +106,16 @@ class BlogPostViewsTests(TestCase):
         self.assertEqual(form.initial["title"], self.post1.title)
 
     def test_edit_updates_same_record(self):
-        self.client.login(username="mina", password="mina2026pw")
+        self.client.login(username="lzc", password="lzc2026pw")
         before = BlogPost.objects.count()
         response = self.client.post(
             reverse("blogs:edit_post", args=[self.post1.pk]),
-            {"title": "黄昏的校园漫步（修改版）", "text": "改了之后的正文。"},
+            {"title": "我的第一篇博客（修改版）", "text": "改了之后的正文。"},
         )
         self.assertEqual(response.status_code, 302)          # 302 → 详情页
         self.assertEqual(BlogPost.objects.count(), before)   # 总数不变
         self.post1.refresh_from_db()
-        self.assertEqual(self.post1.title, "黄昏的校园漫步（修改版）")
+        self.assertEqual(self.post1.title, "我的第一篇博客（修改版）")
         self.assertEqual(self.post1.text, "改了之后的正文。")
 
     # ---- 6.1 权限：仅作者能改 ----
@@ -132,9 +132,9 @@ class BlogPostViewsTests(TestCase):
         )
         self.assertEqual(response.status_code, 403)          # 处理表单之前拒绝
         self.post1.refresh_from_db()
-        self.assertEqual(self.post1.title, "黄昏的校园漫步")  # 原标题不变
+        self.assertEqual(self.post1.title, "我的第一篇博客")  # 原标题不变
 
     def test_owner_can_edit_own_post(self):
-        self.client.login(username="mina", password="mina2026pw")
+        self.client.login(username="lzc", password="lzc2026pw")
         response = self.client.get(reverse("blogs:edit_post", args=[self.post1.pk]))
         self.assertEqual(response.status_code, 200)
