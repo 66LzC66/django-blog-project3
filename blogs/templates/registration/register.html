@@ -1,0 +1,11 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <h1>注册新账号</h1>
+    <form method="post" action="{% url 'register' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">注册并登录</button>
+    </form>
+    <p class="meta-line">已有账号？<a class="back" href="{% url 'login' %}">去登录</a></p>
+{% endblock %}

@@ -5,13 +5,22 @@
         <p>👋 你好，我是 <b>lzc</b>。这里是我的个人博客，记录我的学习、生活和各种想法：技术笔记、读书心得，还有日常随笔。</p>
     </div>
 
-    <h1>📝 全部文章</h1>
+    <form class="search-form" method="get" action="{% url 'blogs:home' %}">
+        <input type="text" name="q" value="{{ q }}" placeholder="搜索文章标题或正文…">
+        <button type="submit">搜索</button>
+        {% if q %}<a class="back" href="{% url 'blogs:home' %}">清除</a>{% endif %}
+    </form>
+
+    <p class="stats">
+        📚 共 {{ total_count }} 篇文章{% if q %} · 搜索“{{ q }}”命中 {{ result_count }} 篇{% endif %}
+    </p>
+
+    <h1>📝 {% if q %}搜索结果{% else %}全部文章{% endif %}</h1>
     {% for post in posts %}
-        <article>
-            <h2><a href="{% url 'blogs:detail' pk=post.pk %}">{{ post.title }}</a></h2>
-            <p class="post-date">{{ post.date_added|date:"Y-m-d H:i" }} · 作者 {{ post.owner }}</p>
-        </article>
+        {% include "blogs/_post_card.html" %}
     {% empty %}
-        <p>还没有文章。</p>
+        <p>{% if q %}没有找到相关文章。{% else %}还没有文章。{% endif %}</p>
     {% endfor %}
+
+    {% include "blogs/_pagination.html" %}
 {% endblock %}

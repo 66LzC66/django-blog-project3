@@ -1,0 +1,22 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <h1>👤 关于我</h1>
+    <div class="intro">
+        <p>你好，我是 <b>lzc</b>，一名正在学习 Web 开发的学生。这个个人博客是我用 Django 5.2 从零搭建的，用来记录学习笔记、读书心得和日常随笔。</p>
+    </div>
+
+    <h2>这个网站是怎么来的</h2>
+    <p>它最初是课程项目三的 Django 博客实践：公开阅读、登录发布、仅作者可编辑。之后又按“加分功能”提示词逐步加上了标签、分页、评论、点赞、搜索、Markdown 渲染、图片上传、阅读量、归档和 RSS 订阅。</p>
+
+    <h2>技术栈</h2>
+    <ul>
+        <li>后端：Python 3.14 + Django 5.2（函数视图 + 模板渲染）</li>
+        <li>数据库：SQLite</li>
+        <li>Markdown 渲染：<code>markdown</code> 包 + 自定义模板过滤器</li>
+        <li>图片上传：Pillow</li>
+    </ul>
+
+    <h2>联系我</h2>
+    <p>欢迎在任意文章下留言评论，或者通过 GitHub 仓库与我交流。</p>
+{% endblock %}

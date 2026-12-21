@@ -1,0 +1,18 @@
+{% comment %} 分页导航：首页与标签筛选页共用（{% querystring %} 会自动保留搜索关键词等参数） {% endcomment %}
+{% if page_obj.paginator.num_pages > 1 %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="{% querystring page=page_obj.previous_page_number %}">← 上一页</a>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+                <span class="current">{{ num }}</span>
+            {% else %}
+                <a href="{% querystring page=num %}">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+            <a href="{% querystring page=page_obj.next_page_number %}">下一页 →</a>
+        {% endif %}
+    </div>
+{% endif %}

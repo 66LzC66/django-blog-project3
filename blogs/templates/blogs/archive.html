@@ -1,0 +1,19 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <h1>🗂 文章归档</h1>
+    <p class="stats">共 {{ total_count }} 篇文章，按发布时间（年-月）分组。</p>
+    {% regroup posts by date_added|date:"Y年m月" as month_list %}
+    {% for month in month_list %}
+        <div class="archive-month">
+            <h3>{{ month.grouper }}（{{ month.list|length }} 篇）</h3>
+            <ul>
+                {% for post in month.list %}
+                    <li><a href="{% url 'blogs:detail' pk=post.pk %}">{{ post.title }}</a><span class="when">{{ post.date_added|date:"m-d H:i" }}</span></li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% empty %}
+        <p>还没有文章。</p>
+    {% endfor %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <h1>🏷 标签：{{ tag.name }}</h1>
+    <p class="stats">该标签下共 {{ total_count }} 篇文章。</p>
+    {% for post in posts %}
+        {% include "blogs/_post_card.html" %}
+    {% empty %}
+        <p>这个标签下还没有文章。</p>
+    {% endfor %}
+
+    {% include "blogs/_pagination.html" %}
+
+    <p><a class="back" href="{% url 'blogs:home' %}">← 回到首页</a></p>
+{% endblock %}

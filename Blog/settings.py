@@ -126,3 +126,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # 登录/退出后的跳转
 LOGIN_REDIRECT_URL = 'blogs:home'
 LOGOUT_REDIRECT_URL = 'blogs:home'
+
+# 图片上传（加分功能 14）：用户上传的配图存放在项目根目录的 media/ 下
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
