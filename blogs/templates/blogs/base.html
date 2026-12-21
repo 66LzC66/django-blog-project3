@@ -92,6 +92,12 @@
         .markdown-body img { max-width: 100%; border-radius: 10px; }
         .post-image { max-width: 100%; border-radius: 12px; margin: 12px 0;
                       box-shadow: 0 4px 14px rgba(90,110,160,.18); }
+        /* 首页 / 标签页文章卡片的缩略图：比原图小得多的封面小图 */
+        .post-thumb { display: inline-block; margin: 2px 0 8px; }
+        .post-thumb img { display: block; width: 200px; height: 120px; object-fit: cover;
+                          border-radius: 10px; box-shadow: 0 2px 8px rgba(90,110,160,.18);
+                          transition: transform .15s; }
+        .post-thumb:hover img { transform: scale(1.03); }
         .meta-line { color: #888; font-size: .9em; margin: 4px 0 10px; }
         .like-form { display: inline-block; margin: 10px 0; }
         .like-btn { background: #fff0f3; color: #c2456a; border: 1px solid #f3c4d2;

@@ -39,7 +39,7 @@ python manage.py runserver
 | 账号 | 密码 | 角色 |
 |---|---|---|
 | `admin` | `blogdemo2026` | 超级用户（管理后台） |
-| `lzc` | `lzc2026pw` | 普通用户（博主本人，示例文章作者） |
+| `lzc` | `lzc2026pw` | 超级用户（博主本人，拥有管理后台权限，示例文章作者） |
 | `kai` | `kai2026pw` | 普通用户（用于演示权限拒绝 / 评论 / 点赞） |
 
 **从头重建演示数据**（不使用自带 db.sqlite3 时）：
@@ -82,7 +82,7 @@ python manage.py createsuperuser     # 按提示输入管理员账号密码
 
 | # | 功能 | 实现要点 | 页面/入口 |
 |---|---|---|---|
-| 1 | 标签 | `Tag` 模型 + `BlogPost.tags` 多对多；详情页显示标签，点击进入筛选页 | `/tags/<id>/`、详情页 |
+| 1 | 标签（支持自定义） | `Tag` 模型 + `BlogPost.tags` 多对多；写/编辑文章时既可勾选已有标签，也可在「自定义标签」输入框直接输入新标签（逗号、顿号或空格分隔），保存时自动创建并关联；详情页显示标签，点击进入筛选页 | `/tags/<id>/`、详情页、写文章表单 |
 | 2 | 分页 | `Paginator` 每页 10 篇，页码保留当前搜索词；13 篇演示文章 → 2 页 | 首页底部 |
 | 3 | 关于我 | 简单静态介绍页 | `/about/` |
 | 4 | 文章摘要 | 列表只显示正文前 120 字（`truncatechars`） | 首页卡片 |
@@ -95,7 +95,7 @@ python manage.py createsuperuser     # 按提示输入管理员账号密码
 | 11 | 点赞 | `Like` 模型 + `UniqueConstraint`，同一个用户对同一篇只能赞一次，可再次点击取消 | 详情页 |
 | 12 | 搜索 | 按标题或正文关键字（`icontains`）搜索，输入框保留关键字 | `/?q=关键字` |
 | 13 | Markdown | 正文用 `markdown` 库渲染（extra / sane_lists / nl2br），模板中 `|safe` | 文章详情 |
-| 14 | 图片上传 | `ImageField`（依赖 Pillow），表单 `enctype="multipart/form-data"`，保存在 `media/posts/images/` | 新增/编辑表单、详情页 |
+| 14 | 图片上传（含首页缩略图） | `ImageField`（依赖 Pillow），表单 `enctype="multipart/form-data"`，保存在 `media/posts/images/`；首页 / 标签页文章卡片显示 200×120 缩略图（`object-fit: cover`），详情页显示原图 | 新增/编辑表单、首页卡片、详情页 |
 | 15 | 阅读量 | 每次打开详情页 `view_count + 1`（`F()` 表达式），列表和详情都显示 | 首页、详情页 |
 | 16 | 归档 | 按「年-月」分组列出所有文章及其链接 | `/archive/` |
 | 17 | RSS | `LatestEntriesFeed(Feed)`，最新 20 篇，标准 XML | `/rss/` |
@@ -123,7 +123,7 @@ python manage.py createsuperuser     # 按提示输入管理员账号密码
 python manage.py test
 ```
 
-`blogs/tests.py` 共 **39 个测试**：原有 14 个（公开阅读、登录要求、新增/编辑表单、所有权判断、排序与 404）+ 新增 25 个（标签、分页、关于我、摘要、置顶、统计、空状态、日期格式、注册自动登录、评论、点赞唯一性、搜索、Markdown、图片上传、阅读量、归档、RSS）。
+`blogs/tests.py` 共 **43 个测试**：原有 14 个（公开阅读、登录要求、新增/编辑表单、所有权判断、排序与 404）+ 新增 29 个（标签与自定义标签、分页、关于我、摘要、置顶、统计、空状态、日期格式、注册自动登录、评论、点赞唯一性、搜索、Markdown、图片上传与首页缩略图、阅读量、归档、RSS）。
 
 ## 部署到 PythonAnywhere（加分功能 18）
 

@@ -7,7 +7,7 @@ from django.core.paginator import Paginator
 from django.db.models import F, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import PostForm
+from .forms import PostForm, apply_new_tags
 from .models import BlogPost, Comment, Like, Tag
 
 
@@ -119,6 +119,7 @@ def new_post(request):
             post.owner = request.user
             post.save()
             form.save_m2m()          # 保存标签（多对多关系）
+            apply_new_tags(form, post)  # 自定义标签：自动创建并关联
             return redirect("blogs:detail", pk=post.pk)
     else:
         form = PostForm()
@@ -134,7 +135,8 @@ def edit_post(request, pk):
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES, instance=post)   # instance=post：更新这一条
         if form.is_valid():
-            form.save()
+            post = form.save()
+            apply_new_tags(form, post)  # 自定义标签：自动创建并关联
             return redirect("blogs:detail", pk=post.pk)
     else:
         form = PostForm(instance=post)      # GET：载入原值

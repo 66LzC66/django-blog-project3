@@ -2,6 +2,12 @@
 <article>
     <h2>{% if post.is_pinned %}<span class="pin-badge">📌 置顶</span>{% endif %}<a href="{% url 'blogs:detail' pk=post.pk %}">{{ post.title }}</a></h2>
     <p class="post-date">{{ post.date_added|date:"Y-m-d H:i" }} · 作者 {{ post.owner }} · 阅读 {{ post.view_count }}</p>
+    {% if post.image %}
+        {% comment %} 缩略图：卡片里只显示 200×120 的小图，点击可进入详情页看原图 {% endcomment %}
+        <a class="post-thumb" href="{% url 'blogs:detail' pk=post.pk %}">
+            <img src="{{ post.image.url }}" alt="{{ post.title }} 的缩略图">
+        </a>
+    {% endif %}
     <p class="excerpt">{{ post.text|truncatechars:120 }}</p>
     {% if post.tags.all %}
         <div class="tag-list">

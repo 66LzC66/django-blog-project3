@@ -92,6 +92,12 @@
         .markdown-body img { max-width: 100%; border-radius: 10px; }
         .post-image { max-width: 100%; border-radius: 12px; margin: 12px 0;
                       box-shadow: 0 4px 14px rgba(90,110,160,.18); }
+        /* 首页 / 标签页文章卡片的缩略图：比原图小得多的封面小图 */
+        .post-thumb { display: inline-block; margin: 2px 0 8px; }
+        .post-thumb img { display: block; width: 200px; height: 120px; object-fit: cover;
+                          border-radius: 10px; box-shadow: 0 2px 8px rgba(90,110,160,.18);
+                          transition: transform .15s; }
+        .post-thumb:hover img { transform: scale(1.03); }
         .meta-line { color: #888; font-size: .9em; margin: 4px 0 10px; }
         .like-form { display: inline-block; margin: 10px 0; }
         .like-btn { background: #fff0f3; color: #c2456a; border: 1px solid #f3c4d2;
@@ -126,7 +132,7 @@
                 <span class="who">lzc，你好</span>
                 <a href="/posts/new/">写文章</a>
                 <form class="logout-form" method="post" action="/accounts/logout/">
-                    <input type="hidden" name="csrfmiddlewaretoken" value="lqgIwpqsEJ6lxitedVmW8eiUTEKQBuoDiFOo2X0donyalc4Ia4H96OXhKWKgaXYh">
+                    <input type="hidden" name="csrfmiddlewaretoken" value="l86regf4t1x4YYGdnYSM4zev8U8P7tPj5BWzVM5BYUVaOh2u7jSgbHfX0Kw7qz5W">
                     <button type="submit">退出登录</button>
                 </form>
             
@@ -137,7 +143,7 @@
         
     <h1>写新文章</h1>
     <form method="post" enctype="multipart/form-data">
-        <input type="hidden" name="csrfmiddlewaretoken" value="lqgIwpqsEJ6lxitedVmW8eiUTEKQBuoDiFOo2X0donyalc4Ia4H96OXhKWKgaXYh">
+        <input type="hidden" name="csrfmiddlewaretoken" value="l86regf4t1x4YYGdnYSM4zev8U8P7tPj5BWzVM5BYUVaOh2u7jSgbHfX0Kw7qz5W">
         <p>
     <label for="id_title">标题:</label>
     <input type="text" name="title" maxlength="160" required id="id_title">
@@ -179,6 +185,16 @@
 
 </div>
 </div>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_new_tags">自定义标签:</label>
+    <input type="text" name="new_tags" placeholder="输入新标签，多个用逗号或空格分隔，例如：旅行, 摄影" maxlength="200" aria-describedby="id_new_tags_helptext" id="id_new_tags">
+    
+      <span class="helptext" id="id_new_tags_helptext">可以勾选上面的已有标签，也可以在这里输入新标签；多个标签用逗号、顿号或空格分隔。</span>
     
     
   </p>

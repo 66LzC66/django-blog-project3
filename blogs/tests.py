@@ -386,3 +386,43 @@ class BonusFeaturesTests(TestCase):
             BlogPost.objects.create(title=f"订阅测试{i}", text="内容", owner=self.lzc)
         response = self.client.get(reverse("blogs:rss"))
         self.assertEqual(response.content.decode("utf-8").count("<item>"), 20)
+
+    # ---- 补充：自定义标签 ----
+    def test_new_post_creates_custom_tags(self):
+        self.client.login(username="lzc", password="lzc2026pw")
+        response = self.client.post(
+            reverse("blogs:new_post"),
+            {"title": "自定义标签文章", "text": "正文", "new_tags": "旅行，摄影、Django 学习笔记"},
+        )
+        self.assertEqual(response.status_code, 302)
+        post = BlogPost.objects.get(title="自定义标签文章")
+        self.assertEqual(
+            set(post.tags.values_list("name", flat=True)),
+            {"旅行", "摄影", "Django", "学习笔记"},
+        )
+
+    def test_edit_post_adds_custom_tag(self):
+        self.client.login(username="lzc", password="lzc2026pw")
+        response = self.client.post(
+            reverse("blogs:edit_post", args=[self.post1.pk]),
+            {"title": self.post1.title, "text": self.post1.text, "new_tags": "新标签"},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("新标签", list(self.post1.tags.values_list("name", flat=True)))
+
+    def test_custom_tag_too_long_rejected(self):
+        self.client.login(username="lzc", password="lzc2026pw")
+        response = self.client.post(
+            reverse("blogs:new_post"),
+            {"title": "超长标签文章", "text": "正文", "new_tags": "x" * 51},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(BlogPost.objects.filter(title="超长标签文章").exists())
+
+    # ---- 补充：首页缩略图 ----
+    def test_home_shows_image_thumbnail(self):
+        self.post2.image = "posts/images/welcome.png"
+        self.post2.save()
+        response = self.client.get(reverse("blogs:home"))
+        self.assertContains(response, "post-thumb")
+        self.assertContains(response, "/media/posts/images/welcome.png")

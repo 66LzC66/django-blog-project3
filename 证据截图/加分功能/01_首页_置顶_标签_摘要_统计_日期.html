@@ -92,6 +92,12 @@
         .markdown-body img { max-width: 100%; border-radius: 10px; }
         .post-image { max-width: 100%; border-radius: 12px; margin: 12px 0;
                       box-shadow: 0 4px 14px rgba(90,110,160,.18); }
+        /* 首页 / 标签页文章卡片的缩略图：比原图小得多的封面小图 */
+        .post-thumb { display: inline-block; margin: 2px 0 8px; }
+        .post-thumb img { display: block; width: 200px; height: 120px; object-fit: cover;
+                          border-radius: 10px; box-shadow: 0 2px 8px rgba(90,110,160,.18);
+                          transition: transform .15s; }
+        .post-thumb:hover img { transform: scale(1.03); }
         .meta-line { color: #888; font-size: .9em; margin: 4px 0 10px; }
         .like-form { display: inline-block; margin: 10px 0; }
         .like-btn { background: #fff0f3; color: #c2456a; border: 1px solid #f3c4d2;
@@ -150,7 +156,13 @@
         
 <article>
     <h2><span class="pin-badge">📌 置顶</span><a href="/posts/1/">我的第一篇博客：从今天开始记录</a></h2>
-    <p class="post-date">2026-12-21 15:03 · 作者 lzc · 阅读 47</p>
+    <p class="post-date">2026-12-21 15:03 · 作者 lzc · 阅读 50</p>
+    
+        
+        <a class="post-thumb" href="/posts/1/">
+            <img src="file:///D:/Desktop/python_work/project3/media/posts/images/welcome.png" alt="我的第一篇博客：从今天开始记录 的缩略图">
+        </a>
+    
     <p class="excerpt"># 欢迎来到我的个人博客
 
 你好，我是 **lzc**。这是我写下的第一篇文章。
@@ -175,7 +187,13 @@
         
 <article>
     <h2><a href="/posts/3/">这是一个测试帖子</a></h2>
-    <p class="post-date">2026-12-21 20:12 · 作者 lzc · 阅读 3</p>
+    <p class="post-date">2026-12-21 20:12 · 作者 lzc · 阅读 10</p>
+    
+        
+        <a class="post-thumb" href="/posts/3/">
+            <img src="file:///D:/Desktop/python_work/project3/media/posts/images/n24_017ea726-ccc3-5ace-840d-11dac408bbea.jpg" alt="这是一个测试帖子 的缩略图">
+        </a>
+    
     <p class="excerpt">这是一个测试帖子，用来测试新建功能和编辑功能是否正常。</p>
     
         <div class="tag-list">
@@ -188,7 +206,8 @@
         
 <article>
     <h2><a href="/posts/4/">本周学习计划</a></h2>
-    <p class="post-date">2026-12-21 18:24 · 作者 lzc · 阅读 12</p>
+    <p class="post-date">2026-12-21 18:24 · 作者 lzc · 阅读 14</p>
+    
     <p class="excerpt">## 本周学习计划
 
 - 复习 Django 视图与模板
@@ -208,6 +227,7 @@
 <article>
     <h2><a href="/posts/5/">我的书单：2026 年读过的书</a></h2>
     <p class="post-date">2026-12-21 15:24 · 作者 lzc · 阅读 30</p>
+    
     <p class="excerpt">## 我的书单
 
 1. 《小王子》
@@ -227,7 +247,8 @@
         
 <article>
     <h2><a href="/posts/2/">图书馆的下午</a></h2>
-    <p class="post-date">2026-12-21 15:03 · 作者 kai · 阅读 18</p>
+    <p class="post-date">2026-12-21 15:03 · 作者 kai · 阅读 19</p>
+    
     <p class="excerpt">## 图书馆的下午
 
 下午没课，我在图书馆靠窗的位置坐了一下午。
@@ -250,6 +271,7 @@
 <article>
     <h2><a href="/posts/6/">关于《小王子》的一点感想</a></h2>
     <p class="post-date">2026-12-20 17:24 · 作者 kai · 阅读 24</p>
+    
     <p class="excerpt">## 关于《小王子》
 
 “真正重要的东西，用眼睛是看不见的。”
@@ -266,7 +288,8 @@
         
 <article>
     <h2><a href="/posts/7/">Django 模板标签小记</a></h2>
-    <p class="post-date">2026-12-19 19:24 · 作者 lzc · 阅读 26</p>
+    <p class="post-date">2026-12-19 19:24 · 作者 lzc · 阅读 27</p>
+    
     <p class="excerpt">## Django 模板标签小记
 
 - `{% for %}`：循环
@@ -288,6 +311,7 @@
 <article>
     <h2><a href="/posts/8/">第一次用 Markdown 写博客</a></h2>
     <p class="post-date">2026-12-18 18:24 · 作者 kai · 阅读 34</p>
+    
     <p class="excerpt">## 第一次用 Markdown 写博客
 
 以前写完直接是纯文本，现在可以：
@@ -308,7 +332,8 @@
         
 <article>
     <h2><a href="/posts/9/">周末骑行记录</a></h2>
-    <p class="post-date">2026-12-16 16:24 · 作者 lzc · 阅读 12</p>
+    <p class="post-date">2026-12-16 16:24 · 作者 lzc · 阅读 13</p>
+    
     <p class="excerpt">## 周末骑行记录
 
 周末沿着河边骑了 20 公里，风很舒服。
@@ -329,7 +354,8 @@
         
 <article>
     <h2><a href="/posts/10/">数据结构复习笔记：链表</a></h2>
-    <p class="post-date">2026-12-13 19:24 · 作者 kai · 阅读 22</p>
+    <p class="post-date">2026-12-13 19:24 · 作者 kai · 阅读 23</p>
+    
     <p class="excerpt">## 数据结构复习笔记：链表
 
 链表每个节点保存数据和指向下一个节点的指针。
