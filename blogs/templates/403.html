@@ -1,0 +1,7 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <h1>403 · 没有权限</h1>
+    <p>抱歉，这篇文章不是你的，只有作者本人才能编辑它。</p>
+    <p><a class="back" href="{% url 'blogs:home' %}">← 回到首页</a></p>
+{% endblock %}

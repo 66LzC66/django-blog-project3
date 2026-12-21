@@ -1,0 +1,13 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <article>
+        <h1>{{ post.title }}</h1>
+        <p class="post-date">{{ post.date_added|date:"Y-m-d H:i" }} · 作者 {{ post.owner }}</p>
+        <div>{{ post.text|linebreaks }}</div>
+        {% if user == post.owner %}
+            <p><a class="back" href="{% url 'blogs:edit_post' pk=post.pk %}">编辑这篇文章</a></p>
+        {% endif %}
+    </article>
+    <p><a class="back" href="{% url 'blogs:home' %}">← 回到首页</a></p>
+{% endblock %}

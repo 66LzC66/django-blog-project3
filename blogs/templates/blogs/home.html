@@ -1,0 +1,17 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+    <div class="intro">
+        <p>你好，我是 Mina。这个博客记录我的校园漫步：走过的路线、当天的天气，还有路上遇到的小事。</p>
+    </div>
+
+    <h1>全部文章</h1>
+    {% for post in posts %}
+        <article>
+            <h2><a href="{% url 'blogs:detail' pk=post.pk %}">{{ post.title }}</a></h2>
+            <p class="post-date">{{ post.date_added|date:"Y-m-d H:i" }} · 作者 {{ post.owner }}</p>
+        </article>
+    {% empty %}
+        <p>还没有文章。</p>
+    {% endfor %}
+{% endblock %}

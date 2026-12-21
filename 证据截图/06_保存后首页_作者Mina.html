@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mina 的校园漫步</title>
+    <style>
+        body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; max-width: 760px;
+               margin: 0 auto; padding: 0 16px; color: #333; line-height: 1.7; }
+        header { display: flex; justify-content: space-between; align-items: center;
+                 padding: 16px 0; border-bottom: 1px solid #ddd; }
+        .site-name { font-size: 1.4em; font-weight: bold; text-decoration: none; color: #333; }
+        nav a, .logout-form button { color: #4a6fa5; text-decoration: none; background: none;
+                 border: none; cursor: pointer; font-size: 1em; padding: 0; margin-left: 12px; }
+        nav .who { margin-left: 12px; color: #666; }
+        main { padding: 24px 0 48px; }
+        h1 { font-size: 1.5em; }
+        h2 { margin-bottom: 2px; }
+        h2 a { color: #333; text-decoration: none; }
+        h2 a:hover { color: #4a6fa5; }
+        .post-date { color: #888; font-size: 0.9em; margin-top: 0; }
+        .intro { background: #f4f7fb; border-left: 4px solid #4a6fa5; padding: 12px 16px;
+                 border-radius: 4px; margin-bottom: 24px; }
+        article { border-bottom: 1px solid #eee; padding: 12px 0; }
+        input[type="text"], textarea { width: 100%; max-width: 560px; padding: 6px 8px;
+                 font-size: 1em; border: 1px solid #ccc; border-radius: 4px; }
+        textarea { height: 220px; }
+        button[type="submit"], .save-btn { background: #4a6fa5; color: #fff; border: none;
+                 padding: 8px 18px; font-size: 1em; border-radius: 4px; cursor: pointer; }
+        .errorlist { color: #b00; }
+        .back { color: #4a6fa5; }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="site-name" href="/">Mina 的校园漫步</a>
+        <nav>
+            
+                <span class="who">mina，你好</span>
+                <a href="/posts/new/">写文章</a>
+                <form class="logout-form" method="post" action="/accounts/logout/">
+                    <input type="hidden" name="csrfmiddlewaretoken" value="4TGQgjiuCGEWiF15YLgdBRfsSXjZJyJgeoauqTjwQ4J30HNTjspW6evWfbql9cvs">
+                    <button type="submit">退出登录</button>
+                </form>
+            
+        </nav>
+    </header>
+    <main>
+        
+    <div class="intro">
+        <p>你好，我是 Mina。这个博客记录我的校园漫步：走过的路线、当天的天气，还有路上遇到的小事。</p>
+    </div>
+
+    <h1>全部文章</h1>
+    
+        <article>
+            <h2><a href="/posts/2/">图书馆的下午</a></h2>
+            <p class="post-date">2026-12-21 15:03 · 作者 kai</p>
+        </article>
+    
+        <article>
+            <h2><a href="/posts/1/">黄昏的校园漫步：从图书馆到操场</a></h2>
+            <p class="post-date">2026-12-21 15:03 · 作者 mina</p>
+        </article>
+    
+
+    </main>
+</body>
+</html>
