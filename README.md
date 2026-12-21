@@ -41,7 +41,7 @@ python manage.py runserver
 
 ## 演示数据
 
-仓库已自带 `db.sqlite3`，其中包含**三个账号 + 13 篇文章（含标签、评论、点赞、一篇带配图）**，克隆后按上面步骤迁移、启动即可直接演示：
+`db.sqlite3` 数据库文件不再纳入版本跟踪（本地保留、不提交）。新环境用 `python manage.py migrate` + `python manage.py loaddata fixtures/demo.json` 恢复演示数据，其中包含**三个账号 + 13 篇文章（含标签、评论、点赞、一篇带配图）**，克隆后按上面步骤迁移、导入、启动即可演示：
 
 | 账号 | 密码 | 角色 |
 |---|---|---|
@@ -49,7 +49,7 @@ python manage.py runserver
 | `lzc` | `lzc2026pw` | 超级用户（博主本人，拥有管理后台权限，示例文章作者） |
 | `kai` | `kai2026pw` | 普通用户（用于演示权限拒绝 / 评论 / 点赞） |
 
-**从头重建演示数据**（不使用自带 db.sqlite3 时），推荐用 fixture 一键导入：
+**从头重建演示数据**，推荐用 fixture 一键导入：
 
 ```powershell
 python manage.py migrate
@@ -209,7 +209,7 @@ $env:DJANGO_SERVE_MEDIA = "1"    # 没有 Nginx 时让 Django 提供 /media/（�
 
 ```
 manage.py              # Django 命令入口
-db.sqlite3             # SQLite 数据库（文章、用户、标签、评论、点赞）
+db.sqlite3             # SQLite 数据库（本地文件，不纳入版本跟踪；用 migrate + loaddata 恢复）
 requirements.txt       # 依赖：Django、markdown、Pillow、whitenoise、nh3
 fixtures/
   demo.json            # 演示数据 fixture（3 个用户 + 13 篇文章 + 标签/评论/点赞，loaddata demo 导入）
