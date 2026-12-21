@@ -11,6 +11,7 @@
 - Django 5.2.x（本项目使用 5.2.20）
 - Markdown（渲染文章正文，本项目使用 3.11.4）
 - Pillow（处理上传的文章配图，本项目使用 13.0.0）
+- WhiteNoise（生产环境提供静态文件，`whitenoise>=6.6`，本项目使用 6.12.0）
 - 数据库：SQLite（Django 自带，无需额外安装）
 
 ## 安装与运行
@@ -31,6 +32,9 @@ python manage.py runserver
 ```
 
 浏览器打开 <http://127.0.0.1:8000/> 即可访问。
+
+`manage.py` 默认使用开发配置 `Blog.settings.dev`（`DEBUG=True`）；
+生产配置为 `Blog.settings.prod`，用法见下文「部署到 PythonAnywhere」与「本地以生产配置冒烟」。
 
 ## 演示数据
 
@@ -149,27 +153,48 @@ python manage.py test
    if path not in sys.path:
        sys.path.append(path)
 
-   os.environ["DJANGO_SETTINGS_MODULE"] = "Blog.settings"
+   os.environ["DJANGO_SETTINGS_MODULE"] = "Blog.settings.prod"
+   os.environ["DJANGO_SECRET_KEY"] = "<生产密钥，随机 50 位以上>"
+   os.environ["DJANGO_ALLOWED_HOSTS"] = "<你的用户名>.pythonanywhere.com"
 
    from django.core.wsgi import get_wsgi_application
    application = get_wsgi_application()
    ```
-5. 在项目目录的 Bash 控制台执行迁移：
+5. 在项目目录的 Bash 控制台执行迁移并收集静态文件：
    ```bash
    python manage.py migrate
+   python manage.py collectstatic --noinput --settings=Blog.settings.prod
    ```
 6. 注意：
-   - PythonAnywhere 上 `DEBUG` 建议暂时保持 `True` 以便查看报错，或关闭后配置 `ALLOWED_HOSTS` 加上你的域名（当前已是 `['*']`）；
-   - 上传的图片在 PythonAnywhere 上需要额外配置 **Static files**：URL `/media/` 指向 `/home/<你的用户名>/django-blog-project3/media`，URL `/static/` 指向 `/home/<你的用户名>/django-blog-project3/static`（如用到 admin 静态文件）；
+   - 生产配置 `Blog.settings.prod` 已设置 `DEBUG=False`；`DJANGO_SECRET_KEY` 与 `DJANGO_ALLOWED_HOSTS` 是必填环境变量，缺失会直接报错；
+   - PythonAnywhere 使用 HTTPS，生产配置默认开启 HTTPS 安全项（`DJANGO_HTTPS` 默认 `1`）；
+   - 上传的图片（媒体文件）需在 PythonAnywhere 的 **Static files** 配置：URL `/media/` 指向 `/home/<你的用户名>/django-blog-project3/media`；URL `/static/` 指向 `/home/<你的用户名>/django-blog-project3/staticfiles`；
+   - Django 自带的 admin 静态文件由 `collectstatic` 收集到 `staticfiles/`，由 WhiteNoise 提供；
    - 修改完代码后在 Web 页点 **Reload** 生效。
+
+## 本地以生产配置冒烟（可选）
+
+```powershell
+$env:DJANGO_SECRET_KEY = (.\.venv\Scripts\python.exe -c "import secrets;print(secrets.token_urlsafe(50))")
+$env:DJANGO_ALLOWED_HOSTS = "127.0.0.1,localhost"
+$env:DJANGO_HTTPS = "0"          # 本地 HTTP 调试时关闭 HTTPS 重定向/安全 Cookie
+$env:DJANGO_SERVE_MEDIA = "1"    # 没有 Nginx 时让 Django 提供 /media/（可选）
+.\.venv\Scripts\python.exe manage.py collectstatic --noinput --settings=Blog.settings.prod
+.\.venv\Scripts\python.exe manage.py runserver --settings=Blog.settings.prod
+```
+
+生产配置中静态文件由 `collectstatic` 收集到项目根目录的 `staticfiles/` 后交给 WhiteNoise 提供；
+媒体文件（上传图片）在正式部署时建议由 Nginx / PythonAnywhere 的 Static files 映射提供，或设置 `DJANGO_SERVE_MEDIA=1` 交给 Django 提供。
 
 ## 项目结构
 
 ```
 manage.py              # Django 命令入口
 db.sqlite3             # SQLite 数据库（文章、用户、标签、评论、点赞）
-requirements.txt       # 依赖：Django、markdown、Pillow
-Blog/                  # 全站配置包（settings.py / urls.py）
+requirements.txt       # 依赖：Django、markdown、Pillow、whitenoise
+Blog/                  # 项目包
+  settings/            # 配置拆分：base.py / dev.py / prod.py
+  urls.py              # 全站路由
 blogs/                 # 博客应用
   models.py            # BlogPost / Tag / Comment / Like 模型
   views.py             # home / about / archive / tag_posts / detail / new_post / edit_post
@@ -178,7 +203,7 @@ blogs/                 # 博客应用
   feeds.py             # RSS 订阅 Feed
   admin.py             # 管理后台注册
   urls.py              # 应用路由
-  tests.py             # 39 个自动化测试
+  tests.py             # 43 个自动化测试
   templatetags/
     blog_extras.py     # {{ 正文|markdown }} 模板过滤器
   templates/           # 模板（blogs/…、registration/login.html、register.html、403.html）

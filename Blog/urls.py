@@ -16,3 +16,12 @@ urlpatterns = [
 # 开发环境下让上传的图片（MEDIA）可以被访问
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# 生产环境没有 Nginx 等静态服务器时，可设置 DJANGO_SERVE_MEDIA=1 让 Django 提供 /media/（默认关闭）
+elif getattr(settings, 'SERVE_MEDIA', False):
+    from django.urls import re_path
+    from django.views.static import serve
+
+    urlpatterns += [
+        re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+    ]
