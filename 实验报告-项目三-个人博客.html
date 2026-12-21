@@ -33,7 +33,7 @@
 <body>
 
 <h1>项目三 实验报告：个人博客（Django）</h1>
-<p class="subtitle">课程：Web 开发 &nbsp;|&nbsp; 报告日期：2026-12-21 &nbsp;|&nbsp; 提交版本：<code>f8c2d1c</code> → <code>cc1dc62</code> → <code>5a6ea35</code> → <code>e80b524</code> → <code>e672b7c</code> → <code>6a48195</code></p>
+<p class="subtitle">课程：Web 开发 &nbsp;|&nbsp; 报告日期：2026-12-21 &nbsp;|&nbsp; 提交版本：<code>f8c2d1c</code> → <code>cc1dc62</code> → <code>5a6ea35</code> → <code>e80b524</code> → <code>e672b7c</code> → <code>6a48195</code> → <code>a285149</code> → <code>61406f1</code></p>
 
 <h2>1. 项目目标</h2>
 <p>使用 Django 5.2 搭建一个<b>个人博客</b>网站：</p>
@@ -163,7 +163,7 @@ TIME_ZONE = "Asia/Shanghai"                # 个人改动：按北京时间显�
   <li><b>时区</b>：<code>TIME_ZONE</code> 由默认 UTC 改为 <code>Asia/Shanghai</code>，文章时间按北京时间显示。</li>
   <li><b>自动化测试</b>：编写 <code>blogs/tests.py</code>，共 47 个测试用例，覆盖作业三条核心验收线（公开可读、登录要求、仅作者可改）、表单行为、排序、404，以及加分功能（标签、分页、搜索、归档、RSS、Markdown、图片上传、评论、点赞、注册、阅读量）与本次补充（状态变更视图仅接受 POST、Markdown 消毒）。</li>
   <li><b>工程化配置</b>：settings 拆分为 <code>base.py</code> / <code>dev.py</code> / <code>prod.py</code>，开发与生产环境入口分离；接入 WhiteNoise 静态文件部署，生产配置默认开启 HTTPS 安全选项；新增 <code>fixtures/demo.json</code> 演示数据、<code>nh3</code> Markdown 消毒、自定义 404/500 页面。</li>
-  <li><b>文档与仓库</b>：编写 README（环境、依赖、迁移、演示数据、启动方式、演示路径），整理 requirements.txt、.gitignore，并连同 db.sqlite3（含演示数据）提交 GitHub。</li>
+  <li><b>文档与仓库</b>：编写 README（环境、依赖、迁移、演示数据、启动方式、演示路径），整理 requirements.txt、.gitignore；最终仓库停止跟踪 db.sqlite3，演示数据改用 <code>fixtures/demo.json</code> 通过 <code>python manage.py loaddata fixtures/demo.json</code> 恢复。</li>
 </ul>
 
 <h2>5. 验证结果</h2>
@@ -259,7 +259,8 @@ TIME_ZONE = "Asia/Shanghai"                # 个人改动：按北京时间显�
 </ul>
 
 <h2>7. 提交版本</h2>
-<p>本报告对应的 GitHub 仓库提交：<code>f8c2d1c</code>（初版：源码 + requirements.txt + README + db.sqlite3 演示数据 + 证据截图）、<code>cc1dc62</code>（初版报告）、<code>5a6ea35</code>（个性化更新：站点更名 lzc 的个人博客、账号 lzc、背景装饰、重采证据截图）、<code>e80b524</code>（加分功能：标签/分页/搜索/归档/RSS/Markdown/图片上传/评论/点赞/注册/阅读量）、<code>e672b7c</code>（首页缩略图、自定义标签、lzc 设为超级用户）、<code>6a48195</code>（配置拆分 dev/prod、WhiteNoise 与生产安全配置）、本提交（47 个测试、覆盖率、fixtures/demo.json、中文提示、自定义 404/500 页面与本报告更新）。</p>
+<p>GitHub 仓库：<a href="https://github.com/66LzC66/django-blog-project3">https://github.com/66LzC66/django-blog-project3</a></p>
+<p>本报告对应的 GitHub 仓库提交：<code>f8c2d1c</code>（初版：源码 + requirements.txt + README + db.sqlite3 演示数据 + 证据截图）、<code>cc1dc62</code>（初版报告）、<code>5a6ea35</code>（个性化更新：站点更名 lzc 的个人博客、账号 lzc、背景装饰、重采证据截图）、<code>e80b524</code>（加分功能：标签/分页/搜索/归档/RSS/Markdown/图片上传/评论/点赞/注册/阅读量）、<code>e672b7c</code>（首页缩略图、自定义标签、lzc 设为超级用户）、<code>6a48195</code>（配置拆分 dev/prod、WhiteNoise 与生产安全配置）、<code>a285149</code>（47 个测试、覆盖率、fixtures/demo.json、中文提示、自定义 404/500 页面与本报告更新）、<code>61406f1</code>（最终提交：停止跟踪 db.sqlite3，演示数据改用 fixtures/demo.json 恢复，README 同步更新）。</p>
 
 </body>
 </html>
